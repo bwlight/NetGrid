@@ -12,7 +12,7 @@ Pipeline:
 7. Mirror folder structure into data/quests/
 8. Ask once before overwriting existing JSON files
 9. Rebuild global + per-folder indexes
-10. Write generator log to logs/quest_generator_report.json
+10. Write generator report to reports/quest_generator_report.json
 """
 
 from __future__ import annotations
@@ -247,9 +247,9 @@ def main():
 
     docs_root = Path(args.root).resolve()
     data_root = Path("data/quests").resolve()
-    logs_root = Path("logs").resolve()
+    reports_root = Path("reports").resolve()
 
-    logs_root.mkdir(exist_ok=True)
+    reports_root.mkdir(parents=True, exist_ok=True)
     data_root.mkdir(parents=True, exist_ok=True)
 
     md_files = sorted(docs_root.rglob("*.md"))
@@ -302,7 +302,7 @@ def main():
         build_indexes(data_root)
 
     # Write generator log
-    log_path = logs_root / "quest_generator_report.json"
+    log_path = reports_root / "quest_generator_report.json"
     with open(log_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 

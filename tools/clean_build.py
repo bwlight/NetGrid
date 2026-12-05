@@ -11,7 +11,7 @@ TOOLS = BASE / "tools"
 POOL = ThreadPoolExecutor(max_workers=6)
 
 # Log directory
-LOG_DIR = BASE / "logs"
+LOG_DIR = BASE / "reports"
 LOG_FILE = LOG_DIR / "clean_build.log"
 DIFF_LOG = LOG_DIR / "clean_build_diff.log"
 
